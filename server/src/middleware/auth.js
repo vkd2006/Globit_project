@@ -5,7 +5,9 @@ const readOnlyMethods = ['GET', 'HEAD', 'OPTIONS']
 
 export async function protect(req, res, next) {
     try {
-        const token = req.cookies.token
+        const header = req.get('Authorization') || ''
+        const bearer = header.startsWith('Bearer') ? header.slice(7) : null
+        const token = req.cookies.token || bearer
         if (!token) return res.status(401).json({ message: 'Not authenticated' })
         const { id } = jwt.verify(token, process.env.JWT_SECRET)
         const user = await User.findById(id)

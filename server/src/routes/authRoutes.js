@@ -41,7 +41,11 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' })
     res.cookie('token', token, cookieOptions)
-    res.json({ user: { id: user._id, name: user.name, email: user.email, role: user.role } })
+    const wantsToken = req.get('X-Client') === 'mobile'
+    res.json({
+        user: { id: user._id, name: user.name, email: user.email, role: user.role },
+        ...(wantsToken && { token }),
+    })
 })
 
 // Signs a visitor in to the read-only demo account, with no password
