@@ -7,9 +7,12 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-// Talks to the Express server (Vite forwards /api to localhost:5000)
+// Talks to the Express server (Vite forwards /api to the server while developing;
+// the Android app uses the full server address from VITE_API_URL)
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 async function api(path, options = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     ...options,

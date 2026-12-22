@@ -1,5 +1,10 @@
 {
   "appId": "com.vaidehi.globit",
-  "appName": "Globit",
-  "webDir": "dist"
+  "appName": "globit",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
