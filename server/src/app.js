@@ -15,7 +15,15 @@ import notificationRoutes from './routes/notificationRoutes.js'
 const app = express()
 
 app.use(helmet())
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }))
+app.use(cors({
+    origin: [
+        process.env.CLIENT_URL,
+        'https://localhost',
+        'http://localhost',
+        'capacitor://localhost'
+    ],
+    credentials: true
+}))
 app.use(express.json())
 app.use(cookieParser())
 app.use(morgan('dev'))
